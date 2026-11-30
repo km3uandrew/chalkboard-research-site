@@ -9,11 +9,17 @@ for this repo. It is loaded automatically by Claude Code at the start of every s
   so every committed file is publicly downloadable at chalkboard-research.com/<path>.
   Client content, client document builders, and private tooling never go in this repo —
   they live in chalkboard-core (private) or the client's own repo.
-- **Render assets:** `docker run --rm -v "$(pwd):/work" chalkboard-render` from the repo root.
-  Docker Desktop must be running. One-time build: `docker build -t chalkboard-render .`
-- **Git:** commit locally, then ask before pushing to remote. Site auto-deploys on push via Cloudflare Pages.
+- **Render assets (Kary's step):** `docker run --rm -v "$(pwd):/work" chalkboard-render` from the repo root.
+  One-time build: `docker build -t chalkboard-render .` Rendering is Kary's step, run in her
+  own Terminal. Agent sessions edit the SVG sources and render.py, then stop and give Kary
+  the render command in one copyable block (starting with `cd ~/Codebase/chalkboard-research-site`),
+  and never run docker or the Python fallback themselves. Docker Desktop must be running
+  when Kary renders. After she renders, a session may view the output PNGs with the Read
+  tool and check their dimensions against the "Per-asset render settings" table.
+- **Git:** agent sessions commit locally and never push; Kary pushes. The site auto-deploys on push via Cloudflare Pages.
 - **Python (macOS fallback only):** `/opt/homebrew/bin/python3.9` has cairosvg/Pillow/fonttools.
   Do not use `/usr/bin/python3` (macOS system Python, missing packages). Docker is preferred for all renders.
+  Like Docker renders, this fallback is Kary's to run; agent sessions do not run it.
 - **og-image versioning:** if LinkedIn caches a stale og-image, increment the filename
   (og-image-v3.png → og-image-v4.png) and update the reference in index.html, render.py, and this file.
 
@@ -194,7 +200,7 @@ and the lockup's divider line (`#d0d0d0`) washes out on mid-tone fills.
 **Using these assets from other sessions:** prefer the vector files (`mark.svg`,
 `lockup.pdf`) where the tool accepts them; use the transparent 2× PNGs otherwise.
 Claude Code sessions on this machine read them from this repo directly
-(`~/Chalkboard Research/Brand and First Use Info/chalkboard-research-site/deck/`).
+(`~/Codebase/chalkboard-research-site/deck/`).
 Sessions without filesystem access (e.g. Claude Chat) fetch the public URLs — the
 whole repo is served by Cloudflare Pages:
 `https://chalkboard-research.com/deck/mark.svg`, `.../deck/lockup.pdf`,
@@ -234,11 +240,13 @@ All PNGs are rendered from SVG sources using cairosvg via Docker. Docker provide
 Linux/FreeType rendering environment that matches the environment where the original
 assets were produced, avoiding macOS CoreText font weight discrepancies.
 
+Renders are Kary's step, run in her own Terminal — see "Render assets" under Working conventions.
+
 ### Rendering environment
 
 **One-time setup:**
 ```bash
-cd "Brand and First Use Info/chalkboard-research-site"
+cd ~/Codebase/chalkboard-research-site
 docker build -t chalkboard-render .
 ```
 
