@@ -13,13 +13,10 @@ for this repo. It is loaded automatically by Claude Code at the start of every s
   One-time build: `docker build -t chalkboard-render .` Rendering is Kary's step, run in her
   own Terminal. Agent sessions edit the SVG sources and render.py, then stop and give Kary
   the render command in one copyable block (starting with `cd ~/Codebase/chalkboard-research-site`),
-  and never run docker or the Python fallback themselves. Docker Desktop must be running
+  and never run docker themselves. Docker Desktop must be running
   when Kary renders. After she renders, a session may view the output PNGs with the Read
   tool and check their dimensions against the "Per-asset render settings" table.
 - **Git:** agent sessions commit locally and never push; Kary pushes. The site auto-deploys on push via Cloudflare Pages.
-- **Python (macOS fallback only):** `/opt/homebrew/bin/python3.9` has cairosvg/Pillow/fonttools.
-  Do not use `/usr/bin/python3` (macOS system Python, missing packages). Docker is preferred for all renders.
-  Like Docker renders, this fallback is Kary's to run; agent sessions do not run it.
 - **og-image versioning:** if LinkedIn caches a stale og-image, increment the filename
   (og-image-v3.png → og-image-v4.png) and update the reference in index.html, render.py, and this file.
 
