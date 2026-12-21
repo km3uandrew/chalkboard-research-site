@@ -161,12 +161,44 @@ same lockup at different sizes:
 The tagline was added 2026-08-28. Because the deck lockup renders from this same
 source, `deck/lockup.pdf` and `deck/lockup-2x.png` carry the tagline too.
 
+### Square lockups
+
+Two square versions of the stacked lockup (mark over wordmark over tagline), designed
+2026-12-20: `_source/chalkboard-lockup-square.svg` (general use, close to the stacked
+mobile layout on the website) and `_source/chalkboard-lockup-square-invoice.svg`
+(QBO invoices only). The designs are final.
+
+- The mark geometry comes from `deck/mark.svg`. If the mark changes, these two SVGs
+  must be regenerated too.
+- The text is outlined paths, not live text, so it can't be edited as text and needs
+  no fonts at render time. The invoice tagline uses Jost 500, which the Docker image
+  doesn't provide as a static instance.
+- Build values, on a 600×600 canvas. Widths are ink widths, each line is centered on
+  x=300, the whole block is centered vertically, and gaps run from the bottom of the
+  element above to the cap top:
+
+  | Version | Mark scale | Wordmark | Tagline |
+  |---------|-----------|----------|---------|
+  | Regular | 3.0 | Jost 600, size 39.5, tracking 0.1em, width 552, gap 54, `#2b2b2b` | Jost 400, size 19.7, tracking 0.18em, width 450, gap 24, `#4a4a4a` |
+  | Invoice | 4.2 | Jost 600, size 41.8, tracking 0.1em, width 584, gap 46, `#2b2b2b` | Jost 500, size 26.1, tracking 0.14em, width 584, gap 24, `#2b2b2b` |
+
+- The invoice tagline departs from the brand spec on purpose, for small-size
+  legibility (wider, bolder, darker). Don't "correct" it, and don't use the invoice
+  version anywhere but invoices.
+- The service mark symbol is left off both, because it would be illegible at small size.
+- SVGs downloaded from claude.ai arrive with an embedded C2PA content-credentials
+  block, which changes their checksum; it was removed from these two files on
+  2026-12-20, by Kary's choice.
+- QBO note (2026-12-20): a 1200×1200 JPG of the regular version looked too
+  low-resolution on an invoice; the 3000×3000 JPG of the invoice version looks good.
+  Design and pixel size changed together, so which one fixed it is unknown.
+
 ---
 
 ## Asset Inventory
 
 Assets are organized by use: `web/` (site images), `linkedin/`, `signature/`, `deck/`,
-with SVG sources in `_source/`. The whole repo is served by Cloudflare Pages, so every
+`square/`, with SVG sources in `_source/`. The whole repo is served by Cloudflare Pages, so every
 file has a URL at its repo path. `index.html` and the favicon trio stay at the repo
 root — browsers and iOS request `/favicon.ico` and `/apple-touch-icon.png` at the root
 path by convention, often ignoring the HTML link tags.
@@ -219,6 +251,16 @@ cannot read this file, restate the constraint: transparent background, charcoal
 | `linkedin/linkedin-logo-3box-300.png` | 300×300px | Company Page profile/logo slot |
 | `linkedin/linkedin-banner.png` | 1128×191px | Company Page cover/banner image |
 
+### Square lockups (square/ folder)
+
+Mark over wordmark over tagline, on a square canvas. See "Square lockups" in the Logo
+section for how they were built.
+
+| File | Dimensions | Purpose |
+|------|-----------|---------|
+| `square/chalkboard-lockup-square.png` | 1200×1200px | White background. General use where a square logo is shown at a larger size |
+| `square/chalkboard-lockup-square-invoice-3000.jpg` | 3000×3000px | White background. QuickBooks Online (QBO) invoices only; uploaded by hand |
+
 ### SVG sources (_source/ folder)
 
 | File | Purpose |
@@ -228,12 +270,14 @@ cannot read this file, restate the constraint: transparent background, charcoal
 | `linkedin-logo-sq.svg` | Source for linkedin-logo-3box-300.png |
 | `signature-logo.svg` | Source for signature-logo.png |
 | `favicon.svg` | Served directly; also source for favicon.ico and apple-touch-icon.png |
+| `chalkboard-lockup-square.svg` | Source for square/chalkboard-lockup-square.png (text outlined) |
+| `chalkboard-lockup-square-invoice.svg` | Source for square/chalkboard-lockup-square-invoice-3000.jpg (text outlined; invoice use only) |
 
 ---
 
 ## Rendering Pipeline
 
-All PNGs are rendered from SVG sources using cairosvg via Docker. Docker provides a
+All PNGs and the invoice JPG are rendered from SVG sources using cairosvg via Docker. Docker provides a
 Linux/FreeType rendering environment that matches the environment where the original
 assets were produced, avoiding macOS CoreText font weight discrepancies.
 
@@ -253,6 +297,10 @@ docker run --rm -v "$(pwd):/work" chalkboard-render
 ```
 
 The image is reused on every subsequent run. Only rebuild if `Dockerfile` changes.
+
+Every full render rewrites `deck/lockup.pdf` with a new creation date, so it shows as
+modified even when the logo hasn't changed. If the lockup wasn't edited, restore it
+with `git restore deck/lockup.pdf` before committing.
 
 ### How cairosvg handles font weight (verified 2026-07-17)
 
@@ -291,6 +339,8 @@ Consequences:
 | deck/mark-2x.png | deck/mark.svg | 636×540 | transparent; scale=6 |
 | deck/lockup.pdf | signature-logo.svg | 548×96pt | white rect stripped and canvas narrowed at render time (see render_deck_assets) |
 | deck/lockup-2x.png | signature-logo.svg | 1096×192 | transparent; supersampled from 4×; same source transform as lockup.pdf |
+| square/chalkboard-lockup-square.png | chalkboard-lockup-square.svg | 1200×1200 | 300 DPI; supersampled 2× |
+| square/chalkboard-lockup-square-invoice-3000.jpg | chalkboard-lockup-square-invoice.svg | 3000×3000 | 300 DPI; JPG quality 95, no chroma subsampling (DPI set by Pillow, since set_dpi() is PNG-only) |
 | apple-touch-icon.png | favicon.svg | 180×180 | 144 DPI |
 | favicon.ico | favicon.svg | 16+32px | Pillow ICO format |
 

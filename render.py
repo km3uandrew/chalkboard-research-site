@@ -112,6 +112,25 @@ def render_deck_assets():
     print(f"deck/lockup-2x.png: {os.path.getsize(out_path):,} bytes")
 
 
+def render_square_lockups():
+    """Square lockups (text already outlined in the SVGs, so no fonts are used).
+
+    The invoice version is a JPG because it is uploaded to QuickBooks Online;
+    set_dpi() is PNG-only, so its DPI is passed to Pillow instead."""
+    os.makedirs(os.path.join(OUT, "square"), exist_ok=True)
+    render("chalkboard-lockup-square.svg", "square/chalkboard-lockup-square.png",
+           width=1200, height=1200, dpi=300, supersample=2)
+
+    buf = io.BytesIO()
+    cairosvg.svg2png(url=os.path.join(SRC, "chalkboard-lockup-square-invoice.svg"),
+                     write_to=buf, output_width=3000, output_height=3000)
+    buf.seek(0)
+    name = "square/chalkboard-lockup-square-invoice-3000.jpg"
+    out_path = os.path.join(OUT, name)
+    Image.open(buf).convert("RGB").save(out_path, quality=95, subsampling=0, dpi=(300, 300))
+    print(f"{name}: {os.path.getsize(out_path):,} bytes")
+
+
 def render_favicon_ico():
     """Render favicon at 16px and 32px and combine into a .ico file."""
     sizes = [16, 32]
@@ -133,5 +152,6 @@ if __name__ == "__main__":
     render("favicon.svg",           "apple-touch-icon.png",       width=180,  height=180,  dpi=144, src=OUT)
     render_signature_logo()
     render_deck_assets()
+    render_square_lockups()
     render_favicon_ico()
     print("Done.")
