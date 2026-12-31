@@ -18,7 +18,7 @@ for this repo. It is loaded automatically by Claude Code at the start of every s
   tool and check their dimensions against the "Per-asset render settings" table.
 - **Git:** agent sessions commit locally and never push; Kary pushes. The site auto-deploys on push via Cloudflare Pages.
 - **og-image versioning:** if LinkedIn caches a stale og-image, increment the filename
-  (og-image-v3.png → og-image-v4.png) and update the reference in index.html, render.py, and this file.
+  (og-image-v3.png → og-image-v4.png) and update the reference in index.html, apps/index.html, render.py, and this file.
 
 ---
 
@@ -215,9 +215,12 @@ path by convention, often ignoring the HTML link tags.
 | `web/og-image-v3.png` | 1200×630px | Open Graph / link preview image (v3 = Jost rebrand, 2026-07-17) |
 
 **`/apps` is a permanent address.** It is printed in saved figures and Excel files,
-so `apps/index.html` can change but must never move or be removed. Its header,
-contact block and shared styles are copied from `index.html`, so a change to one
-must be made in both.
+so `apps/index.html` can change but must never move or be removed. Its header
+content, contact block and colors are shared with `index.html`, so a change to one
+of those must be made in both. The sizes are not shared: this page deliberately
+uses smaller sizes and tighter spacing than the home page, so that the "Let's talk"
+button shows without scrolling in a laptop-sized window. Don't copy sizes from one
+page to the other.
 
 ### Signature assets (signature/ folder)
 
@@ -355,7 +358,7 @@ Consequences:
 ## Open Issues / Active Threads
 
 - **Gmail signature:** signature-logo.png (548×96) is hosted at chalkboard-research.com/**signature/**signature-logo.png. Insert via Gmail Settings → Signature → image icon → URL. (The bare root path this note used to give — `/signature-logo.png` — has not existed since the assets moved into `signature/`; Cloudflare Pages answers it with the fallback HTML page under a 200, so it fails as a broken image rather than a 404. Verified 2026-08-28.) Sizing behavior is inconsistent across Gmail contexts; this is a known Gmail limitation.
-- **LinkedIn OG cache:** the Jost rebrand bumped the og-image to og-image-v3.png (2026-07-17) — run LinkedIn Post Inspector (linkedin.com/post-inspector) after pushing to pick it up. In general: if LinkedIn caches a stale og-image, rename to the next version (og-image-v4.png) and update the og:image meta tags in index.html, render.py, and CLAUDE.md. Post Inspector rendered blank even when logged in, July 2026; ?query-string re-scrape worked as fallback.
+- **LinkedIn OG cache:** the Jost rebrand bumped the og-image to og-image-v3.png (2026-07-17) — run LinkedIn Post Inspector (linkedin.com/post-inspector) after pushing to pick it up. In general: if LinkedIn caches a stale og-image, rename to the next version (og-image-v4.png) and update the og:image meta tags in index.html, apps/index.html, render.py, and CLAUDE.md. Post Inspector rendered blank even when logged in, July 2026; ?query-string re-scrape worked as fallback.
 - **Jost migration follow-ups (2026-07-17) — done.** `linkedin/linkedin-banner.png`
   was re-uploaded to the Company Page in July 2026 (the square logo has no text and
   was unchanged), and the Wayback snapshot for the service-mark file was taken
