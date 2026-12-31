@@ -208,10 +208,16 @@ path by convention, often ignoring the HTML link tags.
 | File | Dimensions | Purpose |
 |------|-----------|---------|
 | `index.html` | — | Landing page |
+| `apps/index.html` | — | Page for people who come from a Chalkboard Research app, or from a figure or file made with one |
 | `favicon.svg` | 32×32 viewBox | Browser tab icon (SVG, modern browsers); root by convention |
 | `favicon.ico` | 16+32px | Browser tab icon (legacy fallback); root by convention |
 | `apple-touch-icon.png` | 180×180px | iOS home screen icon; root by convention |
 | `web/og-image-v3.png` | 1200×630px | Open Graph / link preview image (v3 = Jost rebrand, 2026-07-17) |
+
+**`/apps` is a permanent address.** It is printed in saved figures and Excel files,
+so `apps/index.html` can change but must never move or be removed. Its header,
+contact block and shared styles are copied from `index.html`, so a change to one
+must be made in both.
 
 ### Signature assets (signature/ folder)
 

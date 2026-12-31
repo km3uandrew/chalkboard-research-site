@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apps from Chalkboard Research</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <!-- Open Graph / link preview metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chalkboard-research.com/apps/">
+  <meta property="og:title" content="Apps from Chalkboard Research">
+  <meta property="og:description" content="I collaborate with local businesses, nonprofits, public agencies, and newsrooms to turn their data into understanding that supports real decisions.">
+  <meta property="og:image" content="https://chalkboard-research.com/web/og-image-v3.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card (also used as fallback by some platforms) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Apps from Chalkboard Research">
+  <meta name="twitter:description" content="I collaborate with local businesses, nonprofits, public agencies, and newsrooms to turn their data into understanding that supports real decisions.">
+  <meta name="twitter:image" content="https://chalkboard-research.com/web/og-image-v3.png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;600&family=Lora:wght@400&display=swap');
+
+    :root {
+      --charcoal: #2b2b2b;
+      --mid-gray: #8a8a8a;
+      --readable-gray: #4a4a4a;
+      --blue: #56B4E9;
+      --pink: #CC79A7;
+      --green: #009E73;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #ffffff;
+      color: var(--charcoal);
+      font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 24px;
+    }
+
+    .card {
+      max-width: 760px;
+      width: 100%;
+    }
+
+    /* ── Logo lockup ── */
+    .lockup {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .mark svg {
+      display: block;
+      width: 100px;
+      height: auto;
+      flex-shrink: 0;
+    }
+
+    .wordmark {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .name {
+      font-weight: 600;
+      font-size: clamp(22px, 5.5vw, 36px);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      color: var(--charcoal);
+      white-space: nowrap;
+    }
+
+    .name .sm {
+      font-size: 0.32em;
+      font-weight: 400;
+      letter-spacing: 0;
+      vertical-align: super;
+      margin-left: 0.15em;
+      color: var(--readable-gray);
+    }
+
+    .tagline {
+      font-weight: 400;
+      font-size: clamp(11px, 2vw, 14px);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--readable-gray);
+      margin-top: 4px;
+      padding-left: 5px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: #e0e0e0;
+      margin-bottom: 36px;
+    }
+
+    /* ── Body text ── */
+    .body-text {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.75;
+      color: var(--readable-gray);
+      margin-bottom: 36px;
+    }
+
+    /* ── Contact ── */
+    .name-line {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .contact {
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-top: 1px solid #e0e0e0;
+      padding-top: 30px;
+      margin-top: 36px;
+    }
+
+    .contact a {
+      color: var(--green);
+      text-decoration: none;
+      border-bottom: 1px solid var(--green);
+      padding-bottom: 1px;
+    }
+
+    .contact a:hover {
+      color: var(--charcoal);
+      border-bottom-color: var(--charcoal);
+    }
+
+    /* Jost's hyphen is only 3px wide at 15px — short enough to be misread as a
+       dot in the domain name. Stretch the glyph horizontally without touching
+       the text itself, so the address stays exactly "kary@chalkboard-research.com"
+       for copy/paste, screen readers, and the mailto: href. scaleX lengthens the
+       bar without thickening it. The span keeps its unscaled advance width, so
+       the margins restore the space the stretched glyph eats into.
+
+       The margins are deliberately asymmetric. Making the span an atomic inline
+       costs it the 0.08em of letter-spacing that Blink would otherwise put
+       between the dash and the "r" (it does not add letter-spacing after an
+       atomic inline), and Jost gives "r" a 1.2px left sidebearing against "d"'s
+       0.6px right one. Net, symmetric margins leave the dash 0.72px closer to
+       the "r" — visible at this size. The extra 0.05em on the right restores
+       the balance: 2.14px of ink-to-ink white on the left, 2.18px on the right. */
+    .contact .dash {
+      display: inline-block;
+      letter-spacing: 0;
+      transform: scaleX(1.9);
+      margin: 0 0.15em 0 0.1em;
+    }
+
+    /* ── Sections ── */
+    .section-heading {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.4;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+
+    .body-text.section { margin-bottom: 28px; }
+
+    /* ── Button ── */
+    /* No bottom margin: the contact block's margin-top sets the gap below. */
+    .talk-button {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 12px 24px;
+      border: 1px solid var(--blue);
+      border-radius: 4px;
+      background: var(--blue);
+      color: var(--charcoal);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .talk-button:hover { border-color: var(--charcoal); }
+
+    .talk-button:focus-visible {
+      outline: 2px solid var(--charcoal);
+      outline-offset: 2px;
+    }
+
+    /* ── Location ── */
+    .location {
+      margin-top: 22px;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--readable-gray);
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 64px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c0c0c0;
+    }
+
+    /* ── Narrow screens: center the lockup once it wraps ── */
+    @media (max-width: 480px) {
+      .lockup {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .mark svg {
+        margin: 0 auto;
+      }
+
+      .wordmark {
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- Logo: Concept 2 — colored IQR box outlines, charcoal whiskers & median -->
+    <div class="lockup">
+      <div class="mark">
+        <svg width="112" height="95" viewBox="0 0 112 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left boxplot — pink IQR box, charcoal whiskers + median -->
+          <line x1="20" y1="14" x2="20"  y2="24" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <line x1="10" y1="14" x2="30"  y2="14" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <line x1="7"  y1="42" x2="33"  y2="42" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <line x1="20" y1="65" x2="20"  y2="78" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <line x1="10" y1="78" x2="30"  y2="78" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <rect x="7"   y="25" width="26" height="39" stroke="#CC79A7" stroke-width="2" fill="none"/>
+          <!-- Center boxplot — blue IQR box -->
+          <line x1="56" y1="6"  x2="56"  y2="19" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <line x1="43" y1="6"  x2="69"  y2="6"  stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <line x1="41" y1="43" x2="71"  y2="43" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <line x1="56" y1="74" x2="56"  y2="88" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <line x1="43" y1="88" x2="69"  y2="88" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <rect x="41"  y="20" width="30" height="53" stroke="#56B4E9" stroke-width="2" fill="none"/>
+          <!-- Right boxplot — green IQR box -->
+          <line x1="92" y1="17" x2="92"  y2="27" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <line x1="82" y1="17" x2="102" y2="17" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <line x1="79" y1="46" x2="105" y2="46" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <line x1="92" y1="63" x2="92"  y2="76" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <line x1="82" y1="76" x2="102" y2="76" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>
+          <rect x="79"  y="28" width="26" height="34" stroke="#009E73" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <div class="wordmark">
+        <div class="name">Chalkboard Research<span class="sm">℠</span></div>
+        <div class="tagline">Drawing Insights from Your Data</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="body-text">
+      I’m Kary Myers. If you’re here from a Chalkboard Research app, or from
+      a figure or list made with one, I made that app. I hope you’re liking
+      it, and I welcome your thoughts on how to make it even better.
+    </p>
+
+    <h2 class="section-heading">Want something customized to your needs?</h2>
+    <p class="body-text section">
+      I collaborate with local businesses, nonprofits, public agencies,
+      and newsrooms to turn their data into understanding that supports
+      real decisions. Let’s discuss what you’d like to know from your data!
+    </p>
+
+    <h2 class="section-heading">Want to use an app like this with your own clients?</h2>
+    <p class="body-text section">
+      Let’s discuss how to make something useful for them and you.
+    </p>
+
+    <h2 class="section-heading">Need help with a Chalkboard Research app?</h2>
+    <p class="body-text section">
+      Please start with the person who gave it to you.
+    </p>
+
+    <h2 class="section-heading">Your data</h2>
+    <p class="body-text section">
+      Chalkboard Research apps run on your own computer and send me nothing.
+      That also means I haven’t seen or checked what you made with them.
+    </p>
+
+    <a class="talk-button" href="mailto:kary@chalkboard-research.com">Let’s talk</a>
+
+    <div class="contact">
+      <p class="name-line">Kary Myers, PhD</p>
+      <a href="mailto:kary@chalkboard-research.com">kary@chalkboard<span
+        class="dash">-</span>research.com</a>
+    </div>
+
+    <p class="location">Santa Fe, New Mexico</p>
+
+    <p class="footer">Chalkboard Research LLC</p>
+
+  </div>
+</body>
+</html>
