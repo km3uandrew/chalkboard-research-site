@@ -74,6 +74,7 @@ Bold), so old renders should not be used as weight references.
 - **Name (Kary Myers, PhD):** Jost weight 600, 15px, all-caps
 - **Contact / location:** Jost, 15px / 14px, all-caps
 - **Footer (LLC line):** 11px, color `#c0c0c0`
+- **"Let's talk" button (in the header):** Jost weight 600, 14px, all-caps, charcoal text, 2px sky outline, sharp corners, no fill; it fills with sky under a pointer. Text is never sky on white, because the contrast is only 2.3 to 1
 - Google Fonts import: Jost (300, 400, 600) + Lora (400)
 
 ### Rendered images (cairosvg)
@@ -216,11 +217,12 @@ path by convention, often ignoring the HTML link tags.
 
 **`/apps` is a permanent address.** It is printed in saved figures and Excel files,
 so `apps/index.html` can change but must never move or be removed. Its header
-content, contact block and colors are shared with `index.html`, so a change to one
-of those must be made in both. The sizes are not shared: this page deliberately
-uses smaller sizes and tighter spacing than the home page, so that the "Let's talk"
-button shows without scrolling in a laptop-sized window. Don't copy sizes from one
-page to the other.
+content, "Let's talk" button, contact block and colors are shared with
+`index.html`, so a change to one of those must be made in both. The page sizes are
+not shared: this page deliberately uses smaller sizes and tighter spacing than the
+home page, because it has much more text. (The button's own styles are the same on
+both pages, and it shows without scrolling because it is in the header.) Don't copy
+page sizes from one page to the other.
 
 ### Signature assets (signature/ folder)
 

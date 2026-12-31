@@ -188,23 +188,27 @@
     .body-text.section { margin-bottom: 20px; }
 
     /* ── Button ── */
-    /* No bottom margin: the contact block's margin-top sets the gap below. */
+    /* Matches the logo's boxes: sharp corners, colored outline, no fill. The
+       text is charcoal because sky text on white is too pale to read easily. */
     .talk-button {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 10px 20px;
-      border: 1px solid var(--blue);
-      border-radius: 4px;
-      background: var(--blue);
+      flex: none;
+      margin-left: auto;
+      padding: 9px 18px;
+      border: 2px solid var(--blue);
+      background: #ffffff;
       color: var(--charcoal);
       font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       text-decoration: none;
+      white-space: nowrap;
     }
 
-    .talk-button:hover { border-color: var(--charcoal); }
+    /* Only for a pointer: on a phone, the fill would stay after a tap. */
+    @media (hover: hover) {
+      .talk-button:hover { background: var(--blue); }
+    }
 
     .talk-button:focus-visible {
       outline: 2px solid var(--charcoal);
@@ -229,8 +233,8 @@
       color: #c0c0c0;
     }
 
-    /* ── Narrow screens: center the lockup once it wraps ── */
-    @media (max-width: 480px) {
+    /* ── Narrow screens: center the lockup and the button ── */
+    @media (max-width: 800px) {
       .lockup {
         justify-content: center;
         text-align: center;
@@ -242,6 +246,10 @@
 
       .wordmark {
         align-items: center;
+      }
+
+      .talk-button {
+        margin: 0 auto;
       }
     }
   </style>
@@ -280,6 +288,7 @@
         <div class="name">Chalkboard Research<span class="sm">℠</span></div>
         <div class="tagline">Drawing Insights from Your Data</div>
       </div>
+      <a class="talk-button" href="mailto:kary@chalkboard-research.com">Let’s talk</a>
     </div>
 
     <div class="divider"></div>
@@ -312,8 +321,6 @@
       Chalkboard Research apps run on your own computer and send me nothing.
       That also means I haven’t seen or checked what you made with them.
     </p>
-
-    <a class="talk-button" href="mailto:kary@chalkboard-research.com">Let’s talk</a>
 
     <div class="contact">
       <p class="name-line">Kary Myers, PhD</p>
