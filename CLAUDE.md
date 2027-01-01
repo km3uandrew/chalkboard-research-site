@@ -92,9 +92,11 @@ The mark geometry is embedded directly in each asset SVG in `_source/`, the inli
 
 **Cross-repo duplicate:** the lockup geometry in `_source/signature-logo.svg` was historically
 duplicated by `draw_lockup()` in chalkboard-core's reportlab module, now retired and frozen
-at the Josefin-era render. This SVG is the sole live source of the lockup; no cross-repo
-sync is required unless that module is revived (chalkboard-core carries a gated backlog
-entry for that case).
+at the Josefin-era render. This SVG is the sole live source of the regular lockup, and
+that module needs no sync unless it is revived (chalkboard-core carries a gated backlog
+entry for that case). The small-size lockup (`_source/chalkboard-lockup-small.svg`,
+below) holds its own copy of this SVG's mark and divider, and Chalkboard Research's apps
+hold a copy of that file.
 
 ### Design rules (hard-won):
 1. **Drawing order:** all whisker lines and median lines draw BEFORE the rect (box outline),
@@ -161,6 +163,38 @@ same lockup at different sizes:
 
 The tagline was added 2026-08-28. Because the deck lockup renders from this same
 source, `deck/lockup.pdf` and `deck/lockup-2x.png` carry the tagline too.
+
+### Small-size lockup
+
+`_source/chalkboard-lockup-small.svg` is the side-by-side lockup for small sizes on
+screen, designed 2027-01-01. The design is final.
+
+- Use it where the lockup shows at about 260 to 360px wide, as in Chalkboard Research's
+  apps. There the regular tagline is too small to read. The email signature and the
+  slide decks keep the regular lockup.
+- It is drawn for light backgrounds. The background is transparent.
+- The mark and divider are copied from `_source/signature-logo.svg`. If the mark
+  changes, regenerate this file too.
+- The text is outlined paths, not live text, so it can't be edited as text and needs
+  no fonts.
+- viewBox: `12 3 528 90`. The text coordinates below are in `signature-logo.svg`'s own
+  coordinates.
+- Build values:
+
+  | Line | Font | Size | Tracking | x | Baseline y | Color |
+  |------|------|------|----------|---|------------|-------|
+  | CHALKBOARD RESEARCH | Jost 600 | 26 | 3 | 146 | 45.8 | `#2b2b2b` |
+  | SM | Jost 500 | 10.5 | none | 523.9 | 34.9 | `#4a4a4a` |
+  | DRAWING INSIGHTS FROM YOUR DATA | Jost 400 | 14.5 | 1.89 (0.13em) | 149 | 68.2 | `#4a4a4a` |
+
+- It differs from the regular lockup on purpose: the tagline is 14.5 instead of 11,
+  about a third larger, with tighter tracking so it stays shorter than the name. Both
+  lines moved by about a unit so the text block stays centered on y 47.9. Don't
+  "correct" it to match.
+- The service mark symbol is the letters S and M, with their tops level with the name's
+  capitals. It is larger and heavier than the website's (0.32em), which was too faint at
+  this size. Of the logo files here, only this one carries the symbol. If the service
+  mark symbol ever changes, change it here as well as on the website.
 
 ### Square lockups
 
@@ -283,6 +317,7 @@ section for how they were built.
 | `favicon.svg` | Served directly; also source for favicon.ico and apple-touch-icon.png |
 | `chalkboard-lockup-square.svg` | Source for square/chalkboard-lockup-square.png (text outlined) |
 | `chalkboard-lockup-square-invoice.svg` | Source for square/chalkboard-lockup-square-invoice-3000.jpg (text outlined; invoice use only) |
+| `chalkboard-lockup-small.svg` | Used directly, not rendered by render.py; text outlined; small sizes on screen only |
 
 ---
 
